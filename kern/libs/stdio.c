@@ -66,3 +66,38 @@ int getchar(void) {
     while ((c = cons_getc()) == 0) /* do nothing */;
     return c;
 }
+
+/* getchar_nonblock - reads a single character from stdin (0 if no input) */
+int getchar_nonblock(void) {
+    return cons_getc();
+}
+
+/* cwrite - writes exactly @len bytes from @buf to stdout */
+int cwrite(const char *buf, size_t len) {
+    int cnt = 0;
+    for (size_t i = 0; i < len; i++) {
+        cputch((unsigned char)buf[i], &cnt);
+    }
+    return cnt;
+}
+
+/* hexdump - prints memory in hex for debugging */
+void hexdump(const void *data, size_t len) {
+    const unsigned char *p = (const unsigned char *)data;
+    for (size_t i = 0; i < len; i += 16) {
+        cprintf("%p: ", p + i);
+        for (size_t j = 0; j < 16; j++) {
+            if (i + j < len) {
+                cprintf("%02x ", (unsigned)p[i + j]);
+            } else {
+                cprintf("   ");
+            }
+        }
+        cprintf("|");
+        for (size_t j = 0; j < 16 && i + j < len; j++) {
+            unsigned char ch = p[i + j];
+            cputchar((ch >= ' ' && ch <= '~') ? ch : '.');
+        }
+        cprintf("|\n");
+    }
+}

@@ -10,6 +10,9 @@ int vcprintf(const char *fmt, va_list ap);
 void cputchar(int c);
 int cputs(const char *str);
 int getchar(void);
+int getchar_nonblock(void);
+int cwrite(const char *buf, size_t len);
+void hexdump(const void *data, size_t len);
 
 /* libs/readline.c */
 char *readline(const char *prompt);
