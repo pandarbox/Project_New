@@ -101,3 +101,20 @@ void hexdump(const void *data, size_t len) {
         cprintf("|\n");
     }
 }
+
+/* ------------------ extra lines for practice ------------------ */
+
+void stdio_demo_lines(void) {
+    cprintf("[stdio] demo: dec=%d hex=%x ptr=%p\n", 123, 0xabc, stdio_demo_lines);
+}
+
+int cputs_repeat(const char *s, int times) {
+    int total = 0;
+    if (times <= 0) {
+        return 0;
+    }
+    for (int i = 0; i < times; i++) {
+        total += cputs(s);
+    }
+    return total;
+}

@@ -7,6 +7,14 @@
  *
  * The strlen() function returns the length of string @s.
  * */
+size_t
+strlen(const char *s) {
+    size_t cnt = 0;
+    while (*s++ != '\0') {
+        cnt++;
+    }
+    return cnt;
+}
 
 
 /* *
@@ -140,6 +148,26 @@ strchr(const char *s, char c) {
         s ++;
     }
     return NULL;
+}
+
+/* *
+ * strrchr - locates last occurrence of character in string
+ * @s:        the input string
+ * @c:        character to be located
+ *
+ * The strrchr() function returns a pointer to the last occurrence of
+ * character in @s. If the value is not found, the function returns 'NULL'.
+ * */
+char *
+strrchr(const char *s, char c) {
+    const char *last = NULL;
+    while (*s != '\0') {
+        if (*s == c) {
+            last = s;
+        }
+        s++;
+    }
+    return (char *)last;
 }
 
 /* *
